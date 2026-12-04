@@ -17,13 +17,13 @@ class Solution {
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
         List<List<Integer>> ans= new ArrayList<>();
         List<Integer> list= new ArrayList<>();
-        int sum=0;
         if(root==null) return ans;
-        fun(root,targetSum,sum,ans,list);
+        int sum=0;
+        path(root,ans,list,sum,targetSum);
         return ans;
     }
-    public void fun(TreeNode root,int targetSum,int sum,List<List<Integer>>ans,List<Integer>list){
-        if(root==null)  return;
+    public void path(TreeNode root,List<List<Integer>> ans,List<Integer>list,int sum,int targetSum){
+        if(root==null) return ;
         sum+=root.val;
         list.add(root.val);
         if(root.left==null && root.right==null){
@@ -33,8 +33,10 @@ class Solution {
                 return;
             }
         }
-        fun(root.left,targetSum,sum,ans,list);
-        fun(root.right,targetSum,sum,ans,list);
+        path(root.left,ans,list,sum,targetSum);
+        path(root.right,ans,list,sum,targetSum);
         list.remove(list.size()-1);
+
+
     }
 }
