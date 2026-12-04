@@ -15,7 +15,7 @@
  */
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-        List<List<Integer>> ans= new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
         if(root==null) return ans;
         Queue<TreeNode> q= new LinkedList<>();
         q.add(root);
@@ -23,7 +23,7 @@ class Solution {
             int size=q.size();
             List<Integer> list= new ArrayList<>();
             while(size-->0){
-                TreeNode t=q.poll();
+                TreeNode t= q.poll();
                 list.add(t.val);
                 if(t.left!=null) q.add(t.left);
                 if(t.right!=null) q.add(t.right);
