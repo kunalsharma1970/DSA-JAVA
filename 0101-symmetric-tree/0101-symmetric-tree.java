@@ -15,16 +15,15 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-        if(root==null) return true;
-        return isSym(root.left,root.right);
+       return check(root.left,root.right);
     }
-    public boolean isSym(TreeNode p,TreeNode q){
+    public boolean check(TreeNode p, TreeNode q){
         if(p==null && q==null) return true;
-        if(p!=null && q==null) return false;
         if(p==null && q!=null) return false;
+        if(p!=null && q==null) return false;
         if(p.val!=q.val) return false;
-        boolean left=isSym(p.left,q.right);
-        boolean right=isSym(p.right,q.left);
-        return left&&right;
+        boolean left=check(p.left,q.right);
+        boolean right=check(p.right,q.left);
+        return left && right;
     }
 }
