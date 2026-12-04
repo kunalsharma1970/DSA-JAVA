@@ -15,24 +15,24 @@
  */
 class Solution {
     public List<Double> averageOfLevels(TreeNode root) {
-        List<Double> ans= new ArrayList<>();
+        List<Double> ans = new ArrayList<>();
         if(root==null) return ans;
         Queue<TreeNode> q= new LinkedList<>();
         q.add(root);
         while(!q.isEmpty()){
-            int levelsize=q.size();
-            List<Integer> list= new ArrayList<>();
-            while(levelsize-->0){
-                TreeNode t= q.poll();
-                list.add(t.val);
+            int size=q.size();
+            int res[]=new int[size];
+            int left=0;
+            while(size-->0){
+                TreeNode t=q.poll();
+                res[left]=t.val;
+                left++;
                 if(t.left!=null) q.add(t.left);
                 if(t.right!=null) q.add(t.right);
             }
-            long sum=0;
-            for(int num:list){
-                sum+=num;
-            }
-            double avg=(double)sum/list.size();
+            double sum=0;
+            for(int x:res) sum+=x;
+            double avg=sum/res.length;
             ans.add(avg);
         }
         return ans;
