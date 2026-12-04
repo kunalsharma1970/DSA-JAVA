@@ -14,14 +14,14 @@
  * }
  */
 class Solution {
-    boolean res=false;
+    public boolean res=false;
     public boolean hasPathSum(TreeNode root, int targetSum) {
         if(root==null) return false;
         int sum=0;
-        fun(root,sum,targetSum);
+        path(root,sum,targetSum);
         return res;
     }
-    public void fun(TreeNode root,int sum,int targetSum){
+    public void path(TreeNode root,int sum,int targetSum){
         if(root==null) return;
         sum+=root.val;
         if(root.left==null && root.right==null){
@@ -30,7 +30,7 @@ class Solution {
                 return;
             }
         }
-        fun(root.left,sum,targetSum);
-        fun(root.right,sum,targetSum);
+        path(root.left,sum,targetSum);
+        path(root.right,sum,targetSum);
     }
 }
